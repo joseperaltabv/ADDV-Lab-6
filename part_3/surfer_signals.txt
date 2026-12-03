@@ -1,0 +1,24 @@
+# Surfer command file for the +INJECT=PE run (make surfer).
+# Loads the signals that show the injected error and its effect.
+# Divider names are a single word in Surfer and the name column is narrow:
+#   PE_r1_c2 = PE(1,2), where out_a is forced to FF (a_pass_a fails)
+#   PE_r1_c3 = PE(1,3), which receives the wrong A value
+divider_add clk_start
+variable_add testbench.clk
+variable_add testbench.dut.start_mat_mul
+divider_add PE_r1_c2
+variable_add testbench.dut.u_matmul_4x4.u_systolic_pe_matrix.g_row[1].g_col[2].pe.in_a
+variable_add testbench.dut.u_matmul_4x4.u_systolic_pe_matrix.g_row[1].g_col[2].pe.out_a
+divider_add PE_r1_c3
+variable_add testbench.dut.u_matmul_4x4.u_systolic_pe_matrix.g_row[1].g_col[3].pe.in_a
+variable_add testbench.dut.u_matmul_4x4.u_systolic_pe_matrix.g_row[1].g_col[3].pe.out_c
+divider_add C_write
+variable_add testbench.dut.c_data_available
+variable_add testbench.dut.c_addr
+variable_add testbench.dut.c_data_out
+variable_force_name_type Local
+toggle_side_panel
+# Zoom to the second half of the run (start, injection, C writes).
+zoom_fit
+zoom_in
+goto_end
